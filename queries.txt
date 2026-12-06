@@ -1,0 +1,26 @@
+-- Задание 2. Напишите SQL для пунктов 1–4 своего варианта (код 13232, student_21).
+
+-- 1. Фильтрация: книги Пушкина (ID и названия).
+SELECT id, title
+FROM library.books
+WHERE author = 'Пушкин'
+ORDER BY id ASC;
+
+-- 2. Сортировка: пять книг от А до Я (при равном названии — по ID по возрастанию).
+SELECT id, title, author, genre, publication_year
+FROM library.books
+ORDER BY title ASC, id ASC
+LIMIT 5;
+
+-- 3. Связь таблиц: ID, название и доступные экземпляры каждой книги жанра «повесть» (включая 0).
+SELECT b.id, b.title, COALESCE(c.available_copies, 0) AS available_copies
+FROM library.books AS b
+LEFT JOIN library.copies AS c ON c.book_id = b.id
+WHERE b.genre = 'повесть'
+ORDER BY b.id ASC;
+
+-- 4. Подсчёт: количество книг в наличии (available_copies > 0).
+SELECT COUNT(*) AS available_books_count
+FROM library.books AS b
+JOIN library.copies AS c ON c.book_id = b.id
+WHERE c.available_copies > 0;
